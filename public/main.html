@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codify | Digital Agency</title>
+  <link rel="website icon" href="Gemini_Generated_Image_hdkarehdkarehdka.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    :root {
+      --black: #000000;
+      --silver: #C0C0C0;
+      --white: #FFFFFF;
+      --dark-1: #0A0A0A;
+      --dark-2: #111111;
+      --dark-3: #1A1A1A;
+      --border: rgba(192,192,192,0.15);
+      --border-glow: rgba(192,192,192,0.5);
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--black); color: var(--white); overflow-x: hidden; cursor: none; }
+    body::-webkit-scrollbar{
+      display: none;
+    }
+
+    @media (pointer: coarse) { body { cursor: auto; } .cursor-dot, .cursor-ring { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+
+    /* Custom Cursor */
+    .cursor-dot { position: fixed; width: 8px; height: 8px; background: var(--white); border-radius: 50%; pointer-events: none; z-index: 10001; transform: translate(-50%, -50%); }
+    .cursor-ring { position: fixed; width: 40px; height: 40px; border: 1px solid var(--silver); border-radius: 50%; pointer-events: none; z-index: 10000; transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s, background 0.3s; }
+    .cursor-ring.hover { width: 60px; height: 60px; background: rgba(192,192,192,0.2); }
+    .cursor-ring.click { transform: translate(-50%, -50%) scaleX(1.4) scaleY(0.7); }
+
+    /* Loader */
+    .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+    .loader-top, .loader-bottom { position: absolute; left: 0; width: 100%; height: 50%; background: var(--black); }
+    .loader-top { top: 0; } .loader-bottom { bottom: 0; }
+    .loader-content { position: relative; z-index: 1; text-align: center; }
+    .loader-text { font-family: var(--font-display); font-size: clamp(48px, 8vw, 80px); color: var(--silver); letter-spacing: 0.2em; }
+    .loader-bar-container { width: 200px; height: 2px; background: rgba(192,192,192,0.2); margin-top: 30px; }
+    .loader-bar { height: 100%; background: var(--silver); width: 0%; }
+    .loader-counter { font-family: var(--font-body); color: var(--silver); margin-top: 15px; font-size: 14px; letter-spacing: 0.1em; }
+
+    /* Scroll Progress */
+    .scroll-progress { position: fixed; right: 0; top: 0; width: 3px; height: 0%; background: var(--silver); z-index: 9998; }
+
+    /* Navigation */
+    .navbar { position: fixed; top: 0; left: 0; width: 100%; padding: 20px 5%; display: flex; align-items: center; justify-content: space-between; z-index: 1000; transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s; border-bottom: 1px solid transparent; }
+    .navbar.scrolled { background: rgba(0,0,0,0.8); backdrop-filter: blur(20px); border-bottom-color: var(--silver); }
+    .nav-logo { font-family: var(--font-display); font-size: 28px; color: var(--silver); text-decoration: none; display: flex; align-items: center; }
+    .nav-logo .cursor-blink { animation: blink 1s infinite; margin-left: 2px; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
+    .nav-link { color: var(--white); text-decoration: none; font-size: 14px; font-weight: 500; position: relative; opacity: 0; transform: translateY(-20px); }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0%; height: 1px; background: var(--silver); transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-cta { padding: 12px 24px; border: 1px solid var(--silver); background: var(--black); color: var(--silver); font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: none; transition: all 0.3s ease; opacity: 0; transform: translateY(-20px); }
+    .nav-cta:hover { background: var(--silver); color: var(--black); }
+    .hamburger { display: none; flex-direction: column; gap: 6px; cursor: none; z-index: 1001; }
+    .hamburger span { width: 28px; height: 2px; background: var(--silver); transition: all 0.3s ease; }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+    .mobile-menu { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--black); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; transform: translateY(-100%); transition: transform 0.5s ease; z-index: 999; }
+    .mobile-menu.active { transform: translateY(0); }
+    .mobile-menu a { font-family: var(--font-display); font-size: 48px; color: var(--silver); text-decoration: none; opacity: 0; transform: translateY(20px); }
+    @media (max-width: 768px) { .nav-links, .nav-cta { display: none; } .hamburger { display: flex; } }
+
+    /* Hero */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 100px 5%; overflow: hidden; }
+    .hero-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+    .hero-content { position: relative; z-index: 1; text-align: center; max-width: 1000px; }
+    .hero-label { display: inline-block; font-size: 12px; letter-spacing: 0.3em; color: var(--silver); border: 1px solid var(--border); padding: 8px 20px; margin-bottom: 30px; opacity: 0; }
+    .hero-headline { font-family: var(--font-display); font-size: clamp(60px, 10vw, 140px); line-height: 1; margin-bottom: 30px; }
+    .hero-line { display: block; opacity: 0; }
+    .hero-line.silver { color: var(--silver); }
+    .hero-subheadline { font-size: clamp(16px, 2vw, 20px); color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 40px; opacity: 0; }
+    .hero-ctas { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; opacity: 0; }
+    .btn { padding: 16px 32px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: none; transition: all 0.3s ease; position: relative; overflow: hidden; }
+    .btn::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(192,192,192,0.3), transparent); transition: left 0.5s ease; }
+    .btn:hover::before { left: 100%; }
+    .btn-primary { background: var(--silver); color: var(--black); border: none; }
+    .btn-primary:hover { background: var(--white); }
+    .btn-secondary { background: transparent; color: var(--white); border: 1px solid var(--silver); }
+    .btn-secondary:hover { background: var(--silver); color: var(--black); }
+    .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; opacity: 0; }
+    .scroll-indicator span { font-size: 12px; letter-spacing: 0.2em; color: var(--silver); }
+    .scroll-chevron { width: 24px; height: 24px; border-right: 2px solid var(--silver); border-bottom: 2px solid var(--silver); transform: rotate(45deg); animation: bounce 2s infinite; }
+    @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: rotate(45deg) translateY(0); } 40% { transform: rotate(45deg) translateY(10px); } 60% { transform: rotate(45deg) translateY(5px); } }
+
+    /* Sections */
+    section { position: relative; padding: 100px 5%; }
+    .section-number { position: absolute; top: 40px; right: 5%; font-family: var(--font-display); font-size: clamp(80px, 10vw, 150px); color: var(--silver); opacity: 0.05; pointer-events: none; }
+    .section-title { font-family: var(--font-display); font-size: clamp(40px, 6vw, 80px); margin-bottom: 60px; color: var(--white); }
+
+    /* Stats */
+    .stats { background: var(--dark-2); padding: 60px 5%; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto; }
+    .stat-item { text-align: center; padding: 20px; border-right: 1px solid var(--border); opacity: 0; transform: translateY(30px); }
+    .stat-item:last-child { border-right: none; }
+    .stat-number { font-family: var(--font-display); font-size: clamp(48px, 5vw, 72px); color: var(--silver); }
+    .stat-label { font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 10px; }
+    @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .stat-item:nth-child(2) { border-right: none; } }
+
+    /* Services */
+    .services { background: var(--black); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .service-card { background: var(--dark-1); border: 1px solid var(--border); padding: 40px; position: relative; overflow: hidden; opacity: 0; transform: translateY(30px); transition: all 0.3s ease; }
+    .service-card:hover { border-color: var(--border-glow); background: var(--dark-3); }
+    .service-card:hover .service-content { transform: translateY(-6px); }
+    .service-number { position: absolute; top: 20px; right: 20px; font-family: var(--font-display); font-size: 48px; color: var(--silver); opacity: 0.3; }
+    .service-content { transition: transform 0.3s ease; }
+    .service-title { font-family: var(--font-display); font-size: 28px; margin-bottom: 15px; color: var(--white); }
+    .service-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 20px; }
+    .service-arrow { color: var(--silver); font-size: 20px; transform: translateX(-20px); opacity: 0; transition: all 0.3s ease; }
+    .service-card:hover .service-arrow { transform: translateX(0); opacity: 1; }
+    .service-bracket { position: absolute; bottom: 20px; right: 20px; width: 30px; height: 30px; border-right: 2px solid transparent; border-bottom: 2px solid transparent; transition: border-color 0.3s ease; }
+    .service-card:hover .service-bracket { border-color: var(--silver); }
+    @media (max-width: 1024px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px)  { .services-grid { grid-template-columns: 1fr; } }
+
+    /* Portfolio */
+    .portfolio { background: var(--dark-2); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .project-card { position: relative; overflow: hidden; border: 1px solid var(--border); opacity: 0; transform: translateY(30px); transition: border-color 0.3s ease; }
+    .project-card:hover { border-color: var(--border-glow); }
+    .project-image { width: 100%; height: 250px; object-fit: cover; transition: transform 0.5s ease; }
+    .project-card:hover .project-image { transform: scale(1.05); }
+    .project-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px; background: linear-gradient(transparent, rgba(0,0,0,0.9)); transform: translateY(100%); transition: transform 0.3s ease; }
+    .project-card:hover .project-overlay { transform: translateY(0); }
+    .project-tag { font-size: 12px; color: var(--silver); letter-spacing: 0.1em; margin-bottom: 5px; }
+    .project-title { font-family: var(--font-display); font-size: 24px; margin-bottom: 10px; }
+    .project-link { color: var(--silver); text-decoration: none; font-size: 14px; }
+    @media (max-width: 1024px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px)  { .portfolio-grid { grid-template-columns: 1fr; } }
+
+    /* Process */
+    .process { background: var(--black); }
+    .process-timeline { display: flex; justify-content: space-between; max-width: 1000px; margin: 0 auto; position: relative; }
+    .process-line { position: absolute; top: 40px; left: 10%; width: 80%; height: 2px; background: var(--border); }
+    .process-line-fill { height: 100%; width: 0%; background: var(--silver); }
+    .process-step { text-align: center; position: relative; z-index: 1; flex: 1; opacity: 0; transform: translateY(20px); }
+    .process-node { width: 80px; height: 80px; border-radius: 50%; background: var(--dark-1); border: 2px solid var(--silver); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-family: var(--font-display); font-size: 28px; color: var(--silver); transform: scale(0); }
+    .process-title { font-family: var(--font-display); font-size: 24px; margin-bottom: 10px; }
+    .process-desc { font-size: 14px; color: rgba(255,255,255,0.6); max-width: 200px; margin: 0 auto; }
+    @media (max-width: 768px) { .process-timeline { flex-direction: column; gap: 40px; } .process-line { top: 0; left: 40px; width: 2px; height: 100%; } .process-line-fill { width: 100%; height: 0%; } .process-step { text-align: left; padding-left: 100px; } .process-node { position: absolute; left: 0; margin: 0; } }
+
+    /* Tech Stack */
+    .tech-stack { background: var(--dark-2); overflow: hidden; }
+    .marquee-container { overflow: hidden; padding: 20px 0; }
+    .marquee { display: flex; gap: 20px; animation: marquee-left 30s linear infinite; }
+    .marquee.reverse { animation: marquee-right 30s linear infinite; }
+    .marquee-container:hover .marquee { animation-play-state: paused; }
+    @keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    .tech-badge { padding: 12px 24px; background: var(--dark-1); border: 1px solid var(--border); color: var(--silver); font-size: 14px; font-weight: 500; white-space: nowrap; transition: all 0.3s ease; cursor: none; }
+    .tech-badge:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(192,192,192,0.2); border-color: var(--silver); }
+
+    /* Team */
+    .team { background: var(--black); }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .team-card { background: var(--dark-1); border: 1px solid var(--border); padding: 30px; text-align: center; opacity: 0; transform: translateY(30px); transition: all 0.3s ease; }
+    .team-card:hover { border-color: var(--border-glow); }
+    .team-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; filter: grayscale(100%); transition: all 0.3s ease; margin-bottom: 20px; }
+    .team-card:hover .team-avatar { filter: grayscale(0%); transform: translateY(-5px); }
+    .team-name { font-family: var(--font-display); font-size: 24px; margin-bottom: 5px; position: relative; display: inline-block; }
+    .team-name::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0%; height: 1px; background: var(--silver); transition: width 0.3s ease; }
+    .team-card:hover .team-name::after { width: 100%; }
+    .team-role { font-size: 14px; color: var(--silver); margin-bottom: 15px; }
+    .team-bio { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 20px; }
+    .team-social { display: flex; justify-content: center; gap: 15px; }
+    .team-social a { color: var(--silver); font-size: 18px; opacity: 0; transform: translateX(-10px); transition: all 0.3s ease; }
+    .team-card:hover .team-social a { opacity: 1; transform: translateX(0); }
+    .team-social a:nth-child(2) { transition-delay: 0.1s; }
+    .team-social a:nth-child(3) { transition-delay: 0.2s; }
+    .team-social a:hover { color: var(--white); animation: wiggle 0.5s ease; }
+    @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-15deg); } 75% { transform: rotate(15deg); } }
+    @media (max-width: 1024px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px)  { .team-grid { grid-template-columns: 1fr; } }
+
+    /* Testimonials */
+    .testimonials { background: var(--dark-2); }
+    .testimonial-slider { max-width: 800px; margin: 0 auto; position: relative; padding: 40px 0; }
+    .quote-mark { font-size: 120px; color: var(--silver); opacity: 0.2; position: absolute; top: -20px; left: -20px; font-family: serif; animation: pulse 3s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.35; } }
+    .testimonial-track { overflow: hidden; }
+    .testimonial-item { display: none; text-align: center; padding: 0 40px; }
+    .testimonial-item.active { display: block; }
+    .testimonial-text { font-size: clamp(18px, 2.5vw, 24px); line-height: 1.6; margin-bottom: 30px; min-height: 150px; }
+    .testimonial-stars { display: flex; justify-content: center; gap: 5px; margin-bottom: 20px; }
+    .testimonial-stars span { color: var(--silver); font-size: 20px; opacity: 0; }
+    .testimonial-author { font-family: var(--font-display); font-size: 20px; }
+    .testimonial-company { font-size: 14px; color: var(--silver); }
+    .testimonial-nav { display: flex; justify-content: center; gap: 20px; margin-top: 40px; align-items: center; }
+    .testimonial-arrow { width: 40px; height: 40px; border: 1px solid var(--silver); background: transparent; color: var(--silver); cursor: none; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; }
+    .testimonial-arrow:hover { background: var(--silver); color: var(--black); }
+    .testimonial-dots { display: flex; gap: 10px; }
+    .testimonial-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border); cursor: none; transition: background 0.3s ease; }
+    .testimonial-dot.active { background: var(--silver); }
+
+    /* Contact */
+    .contact { background: var(--black); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; max-width: 1200px; margin: 0 auto; }
+    .contact-info h3 { font-family: var(--font-display); font-size: 28px; margin-bottom: 30px; }
+    .contact-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; color: rgba(255,255,255,0.7); }
+    .contact-item span:first-child { color: var(--silver); font-size: 20px; }
+    .contact-social { display: flex; gap: 15px; margin-top: 40px; }
+    .contact-social a { width: 45px; height: 45px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--silver); transition: all 0.3s ease; }
+    .contact-social a:hover { border-color: var(--silver); animation: wiggle 0.5s ease; }
+    .contact-form { display: grid; gap: 30px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .form-group { position: relative; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 15px 0; background: transparent; border: none; border-bottom: 1px solid var(--border); color: var(--white); font-family: var(--font-body); font-size: 16px; outline: none; transition: border-color 0.3s ease; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-bottom-color: var(--silver); }
+    .form-group label { position: absolute; left: 0; top: 15px; color: rgba(255,255,255,0.5); font-size: 14px; transition: all 0.3s ease; pointer-events: none; }
+    .form-group input:focus ~ label, .form-group input:not(:placeholder-shown) ~ label, .form-group textarea:focus ~ label, .form-group textarea:not(:placeholder-shown) ~ label { top: -10px; font-size: 12px; color: var(--silver); }
+    .form-group select { cursor: none; }
+    .form-group textarea { resize: none; height: 120px; }
+    .form-group select option { background: var(--dark-2); color: var(--white); }
+    .form-message { font-size: 14px; padding: 12px 16px; border: 1px solid transparent; display: none; }
+    .form-message.success { display: block; border-color: rgba(100,220,100,0.4); color: #7dff7d; background: rgba(100,220,100,0.07); }
+    .form-message.error { display: block; border-color: rgba(220,80,80,0.4); color: #ff8080; background: rgba(220,80,80,0.07); }
+    .form-submit { padding: 18px 40px; background: transparent; border: 1px solid var(--silver); color: var(--silver); font-family: var(--font-body); font-size: 16px; font-weight: 600; cursor: none; position: relative; overflow: hidden; transition: all 0.3s ease; justify-self: start; display: flex; align-items: center; gap: 10px; }
+    .form-submit:hover { background: var(--silver); color: var(--black); }
+    .form-submit.sending { pointer-events: none; opacity: 0.7; }
+    .spinner { display: none; width: 18px; height: 18px; border: 2px solid transparent; border-top-color: currentColor; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .form-submit.sending .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } }
+
+    /* Footer */
+    .footer { background: var(--dark-2); padding: 80px 5% 40px; }
+    .footer-logo { text-align: center; margin-bottom: 60px; }
+    .footer-logo-text { font-family: var(--font-display); font-size: clamp(80px, 15vw, 200px); color: var(--silver); animation: breathe 4s ease-in-out infinite; opacity: 0; filter: blur(10px); }
+    @keyframes breathe { 0%, 100% { transform: scale(0.95); } 50% { transform: scale(1.05); } }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto 60px; }
+    .footer-col h4 { font-family: var(--font-display); font-size: 20px; margin-bottom: 20px; color: var(--white); }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 14px; position: relative; transition: color 0.3s ease; }
+    .footer-col a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0%; height: 1px; background: var(--silver); transition: width 0.3s ease; }
+    .footer-col a:hover { color: var(--silver); }
+    .footer-col a:hover::after { width: 100%; }
+    .footer-bottom { border-top: 1px solid var(--border); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .footer-copyright { font-size: 14px; color: rgba(255,255,255,0.5); }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links span { color: var(--silver); }
+    .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 14px; transition: color 0.3s ease; }
+    .footer-links a:hover { color: var(--silver); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } .footer-bottom { flex-direction: column; text-align: center; } }
+
+    /* Back to Top */
+    .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--dark-1); border: 1px solid var(--silver); color: var(--silver); display: flex; align-items: center; justify-content: center; cursor: none; opacity: 0; visibility: hidden; transition: all 0.3s ease; z-index: 999; }
+    .back-to-top.visible { opacity: 1; visibility: visible; }
+    .back-to-top:hover { background: var(--silver); color: var(--black); }
+    .back-to-top:hover svg { animation: spin 2s linear infinite; }
+    .text-silver { color: var(--silver); }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="scroll-progress"></div>
+
+  <!-- Loader -->
+  <div class="loader">
+    <div class="loader-top"></div>
+    <div class="loader-bottom"></div>
+    <div class="loader-content">
+      <div class="loader-text"></div>
+      <div class="loader-bar-container"><div class="loader-bar"></div></div>
+      <div class="loader-counter">0</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#hero" class="nav-logo">CODIFY<span class="cursor-blink">_</span></a>
+    <ul class="nav-links">
+      <li><a href="#services"  class="nav-link">Services</a></li>
+      <li><a href="#portfolio" class="nav-link">Work</a></li>
+      <li><a href="#process"   class="nav-link">Process</a></li>
+      <li><a href="#team"      class="nav-link">Team</a></li>
+      <li><a href="#contact"   class="nav-link">Contact</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="mobile-menu">
+    <a href="#services">Services</a>
+    <a href="#portfolio">Work</a>
+    <a href="#process">Process</a>
+    <a href="#team">Team</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-content">
+      <span class="hero-label">[ DIGITAL AGENCY ]</span>
+      <h1 class="hero-headline">
+        <span class="hero-line">WE BUILD</span>
+        <span class="hero-line">WHAT OTHERS</span>
+        <span class="hero-line silver">IMAGINE.</span>
+      </h1>
+      <p class="hero-subheadline">Full-stack agency delivering fast, scalable, and beautiful digital products that transform ideas into reality.</p>
+      <div class="hero-ctas">
+        <a href="#portfolio" class="btn btn-primary">View Our Work</a>
+        <a href="#contact"   class="btn btn-secondary">Get In Touch</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>SCROLL</span>
+      <div class="scroll-chevron"></div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" id="stats">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-number" data-target="40" data-suffix="+">0</div><div class="stat-label">Projects Delivered</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="98" data-suffix="%">0</div><div class="stat-label">Client Satisfaction</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="8"  data-suffix="+">0</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="3"  data-suffix="+">0</div><div class="stat-label">Team Members</div></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <span class="section-number">01</span>
+    <h2 class="section-title scramble-text">WHAT WE DO</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-number">01</span>
+        <div class="service-content">
+          <h3 class="service-title">Web Development</h3>
+          <p class="service-desc">Custom websites and web applications built with cutting-edge technologies for optimal performance and scalability.</p>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-bracket"></div>
+      </div>
+      <div class="service-card">
+        <span class="service-number">02</span>
+        <div class="service-content">
+          <h3 class="service-title">Responsive Design</h3>
+          <p class="service-desc">Responsive web design ensures your website adapts seamlessly to all screen sizes, delivering a smooth and consistent experience across all devices.</p>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-bracket"></div>
+      </div>
+      <div class="service-card">
+        <span class="service-number">03</span>
+        <div class="service-content">
+          <h3 class="service-title">UI/UX Design</h3>
+          <p class="service-desc">User-centered design that combines aesthetics with functionality to create intuitive digital experiences.</p>
+          <span class="service-arrow">→</span>
+        </div>
+        <div class="service-bracket"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio" id="portfolio">
+    <span class="section-number">02</span>
+    <div class="portfolio-grid">
+      <div class="project-card" data-category="web">
+        <img src="https://placehold.co/600x400/111111/C0C0C0?text=Velvet+Bean" alt="Velvet Bean" class="project-image" loading="lazy">
+        <div class="project-overlay">
+          <span class="project-tag">WEB APPLICATION</span>
+          <h3 class="project-title">Velvet Bean</h3>
+          <a href="https://anas01-dev.github.io/cafe/main.html" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="mobile">
+        <img src="https://placehold.co/600x400/111111/C0C0C0?text=Iron+Limits" alt="Iron Limits" class="project-image" loading="lazy">
+        <div class="project-overlay">
+          <span class="project-tag">MOBILE APP</span>
+          <h3 class="project-title">Iron Limits</h3>
+          <a href="https://topsites-agency.github.io/gym/main.html" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="branding">
+        <img src="https://placehold.co/600x400/111111/C0C0C0?text=Artisanal+Brew" alt="Artisanal Brew" class="project-image" loading="lazy">
+        <div class="project-overlay">
+          <span class="project-tag">BRANDING</span>
+          <h3 class="project-title">Artizanal Brew</h3>
+          <a href="https://topsites-agency.github.io/cafe/main.html" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+      <div class="project-card" data-category="web">
+        <img src="https://placehold.co/600x400/111111/C0C0C0?text=Timeless+Elegance" alt="Timeless Elegance" class="project-image" loading="lazy">
+        <div class="project-overlay">
+          <span class="project-tag">E-COMMERCE</span>
+          <h3 class="project-title">Timeless Elegance</h3>
+          <a href="https://topsites-agency.github.io/timelessElegance/main.html" target="_blank" class="project-link">View Project →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process" id="process">
+    <span class="section-number">03</span>
+    <h2 class="section-title scramble-text">HOW WE WORK</h2>
+    <div class="process-timeline">
+      <div class="process-line"><div class="process-line-fill"></div></div>
+      <div class="process-step">
+        <div class="process-node">1</div>
+        <h3 class="process-title">Discovery</h3>
+        <p class="process-desc">We dive deep into your vision, goals, and target audience to create a strategic roadmap.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-node">2</div>
+        <h3 class="process-title">Design</h3>
+        <p class="process-desc">Our designers craft stunning visuals and intuitive interfaces that captivate users.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-node">3</div>
+        <h3 class="process-title">Development</h3>
+        <p class="process-desc">Expert developers bring designs to life with clean, scalable, and efficient code.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-node">4</div>
+        <h3 class="process-title">Launch</h3>
+        <p class="process-desc">We deploy, monitor, and optimize to ensure a successful and smooth launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="tech-stack" id="tech">
+    <span class="section-number">04</span>
+    <h2 class="section-title scramble-text">OUR TECH STACK</h2>
+    <div class="marquee-container">
+      <div class="marquee">
+        <span class="tech-badge">HTML5</span><span class="tech-badge">Tailwind CSS</span>
+        <span class="tech-badge">JavaScript</span><span class="tech-badge">Responsive Design</span>
+        <span class="tech-badge">Git</span><span class="tech-badge">GitHub</span>
+        <span class="tech-badge">Figma</span><span class="tech-badge">HTML5</span>
+        <span class="tech-badge">JavaScript</span><span class="tech-badge">Responsive Design</span>
+        <span class="tech-badge">Git</span><span class="tech-badge">GitHub</span>
+        <span class="tech-badge">HTML5</span><span class="tech-badge">Tailwind CSS</span>
+      </div>
+    </div>
+    <div class="marquee-container">
+      <div class="marquee reverse">
+        <span class="tech-badge">HTML5</span><span class="tech-badge">Tailwind CSS</span>
+        <span class="tech-badge">JavaScript</span><span class="tech-badge">Responsive Design</span>
+        <span class="tech-badge">Git</span><span class="tech-badge">GitHub</span>
+        <span class="tech-badge">Tailwind CSS</span><span class="tech-badge">HTML5</span>
+        <span class="tech-badge">JavaScript</span><span class="tech-badge">Figma</span>
+        <span class="tech-badge">Git</span><span class="tech-badge">GitHub</span>
+        <span class="tech-badge">HTML5</span><span class="tech-badge">Tailwind CSS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team" id="team">
+    <span class="section-number">05</span>
+    <h2 class="section-title scramble-text">MEET THE TEAM</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="https://placehold.co/200x200/1A1A1A/C0C0C0?text=AZ" alt="Anas Zayaty" class="team-avatar" loading="lazy">
+        <h3 class="team-name">Anas Zayaty</h3>
+        <p class="team-role">Full Stack Developer</p>
+        <p class="team-bio">Versatile full stack developer with strong expertise in building scalable web applications, clean code, and seamless user experiences.</p>
+      </div>
+      <div class="team-card">
+        <img src="https://placehold.co/200x200/1A1A1A/C0C0C0?text=YZ" alt="Youssef Zaag" class="team-avatar" loading="lazy">
+        <h3 class="team-name">Youssef Zaag</h3>
+        <p class="team-role">Full Stack Developer</p>
+        <p class="team-bio">Experienced full stack developer focused on delivering robust and high-performing digital solutions that balance functionality and design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <span class="section-number">06</span>
+    <h2 class="section-title scramble-text">CLIENT STORIES</h2>
+    <div class="testimonial-slider">
+      <span class="quote-mark">"</span>
+      <div class="testimonial-track">
+        <div class="testimonial-item active">
+          <p class="testimonial-text"></p>
+          <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <h4 class="testimonial-author">Michael Torres</h4>
+          <p class="testimonial-company">CEO, Nexus Finance</p>
+        </div>
+        <div class="testimonial-item">
+          <p class="testimonial-text"></p>
+          <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <h4 class="testimonial-author">Emily Watson</h4>
+          <p class="testimonial-company">Founder, FitTrack Pro</p>
+        </div>
+        <div class="testimonial-item">
+          <p class="testimonial-text"></p>
+          <div class="testimonial-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <h4 class="testimonial-author">David Kim</h4>
+          <p class="testimonial-company">CTO, Atlas Travel</p>
+        </div>
+      </div>
+      <div class="testimonial-nav">
+        <button class="testimonial-arrow prev">←</button>
+        <div class="testimonial-dots">
+          <span class="testimonial-dot active"></span>
+          <span class="testimonial-dot"></span>
+          <span class="testimonial-dot"></span>
+        </div>
+        <button class="testimonial-arrow next">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <span class="section-number">07</span>
+    <h2 class="section-title flip-text">LET'S BUILD SOMETHING</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <span>✉</span>
+          <span>codifytn@gmail.com</span>
+        </div>
+        <div class="contact-social">
+          <a href="https://tunisiefreelance.tn/en/profile/codify-t-7a17c3" target="_blank">tf</a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="name" placeholder=" " required>
+            <label for="name">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder=" " required>
+            <label for="email">Email Address</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <select id="budget" required>
+              <option value="" disabled selected>Select Budget</option>
+              <option value="$10K - $25K">300DT-500DT</option>
+              <option value="$25K - $50K">800DT - 1KDT</option>
+              <option value="$50K - $100K">12KDT - 15KDT</option>
+              <option value="$100K+">18KdDT+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <select id="project-type" required>
+              <option value="" disabled selected>Project Type</option>
+              <option value="Web Development">Web Development</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="message" placeholder=" " required></textarea>
+          <label for="message">Tell us about your project</label>
+        </div>
+
+        <div class="form-message" id="formMessage"></div>
+
+        <button type="submit" class="form-submit">
+          <span class="spinner"></span>
+          <span class="btn-text">Send Message</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <div class="footer-logo-text">CODIFY</div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#hero">About Us</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">Mobile Apps</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">E-Commerce</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Social</h4>
+        <ul>
+          <li><a href="#">Twitter / X</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Dribbble</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2026 Codify. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a><span>•</span>
+        <a href="#">Terms of Service</a><span>•</span>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* ─────────────────────────────────────────
+       EMAILJS — init once, at the top
+    ───────────────────────────────────────── */
+    emailjs.init("iW2olU1OJjE9ALsrv");
+
+    /* ─────────────────────────────────────────
+       TESTIMONIAL CONTENT
+    ───────────────────────────────────────── */
+    const testimonials = [
+      "Codify transformed our entire digital presence. Their team delivered a platform that exceeded our expectations in every way. The attention to detail and commitment to excellence made them the perfect partner for our fintech venture.",
+      "Working with Codify was a game-changer. They didn't just build an app; they created an experience that our users absolutely love. The team's expertise in mobile development is truly world-class.",
+      "The Codify team understood our vision from day one. They delivered a travel booking platform that handles millions of users seamlessly. Their technical prowess and creative approach set them apart."
+    ];
+
+    /* ─────────────────────────────────────────
+       CUSTOM CURSOR
+    ───────────────────────────────────────── */
+    const cursorDot  = document.querySelector('.cursor-dot');
+    const cursorRing = document.querySelector('.cursor-ring');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursorDot.style.left = mouseX + 'px';
+      cursorDot.style.top  = mouseY + 'px';
+    });
+
+    (function animateCursor() {
+      ringX += (mouseX - ringX) * 0.15;
+      ringY += (mouseY - ringY) * 0.15;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top  = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    })();
+
+    document.querySelectorAll('a, button, .filter-tab, .tech-badge').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+    });
+
+    document.addEventListener('mousedown', () => {
+      cursorRing.classList.add('click');
+      setTimeout(() => cursorRing.classList.remove('click'), 150);
+    });
+
+    /* ─────────────────────────────────────────
+       LOADER
+    ───────────────────────────────────────── */
+    const loaderText    = document.querySelector('.loader-text');
+    const loaderBar     = document.querySelector('.loader-bar');
+    const loaderCounter = document.querySelector('.loader-counter');
+    const loaderTop     = document.querySelector('.loader-top');
+    const loaderBottom  = document.querySelector('.loader-bottom');
+    const loaderContent = document.querySelector('.loader-content');
+    const loader        = document.querySelector('.loader');
+
+    let charIdx = 0;
+    const brand = 'CODIFY';
+    (function typeLoader() {
+      if (charIdx < brand.length) {
+        loaderText.textContent += brand[charIdx++];
+        setTimeout(typeLoader, 80);
+      }
+    })();
+
+    let progress = 0;
+    const progressInterval = setInterval(() => {
+      loaderBar.style.width     = ++progress + '%';
+      loaderCounter.textContent = progress;
+      if (progress >= 100) { clearInterval(progressInterval); setTimeout(hideLoader, 300); }
+    }, 25);
+
+    function hideLoader() {
+      gsap.to(loaderContent, { opacity: 0, duration: 0.3 });
+      gsap.to(loaderTop,    { y: '-100%', duration: 0.8, ease: 'power3.inOut', delay: 0.2 });
+      gsap.to(loaderBottom, { y:  '100%', duration: 0.8, ease: 'power3.inOut', delay: 0.2,
+        onComplete: () => { loader.style.display = 'none'; initPageAnimations(); }
+      });
+    }
+
+    /* ─────────────────────────────────────────
+       PAGE ANIMATIONS
+    ───────────────────────────────────────── */
+    function initPageAnimations() {
+      gsap.to('.nav-link', { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' });
+      gsap.to('.nav-cta',  { opacity: 1, y: 0, duration: 0.5, delay: 0.5,   ease: 'power2.out' });
+      gsap.to('.hero-label', { opacity: 1, duration: 0.6, delay: 0.2 });
+      gsap.fromTo('.hero-line:nth-child(1)', { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, delay: 0.4, ease: 'power3.out' });
+      gsap.fromTo('.hero-line:nth-child(2)', { x:  100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, delay: 0.6, ease: 'power3.out' });
+      gsap.fromTo('.hero-line:nth-child(3)', { y:   50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, delay: 0.8, ease: 'power3.out' });
+      gsap.to('.hero-subheadline', { opacity: 1, duration: 0.6, delay: 1.2 });
+      gsap.fromTo('.hero-ctas',    { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, delay: 1.4 });
+      gsap.to('.scroll-indicator', { opacity: 1, duration: 0.6, delay: 1.6 });
+      initScrollAnimations();
+    }
+
+    function initScrollAnimations() {
+      ScrollTrigger.create({ trigger: '.stats', start: 'top 80%', once: true, onEnter: () => {
+        document.querySelectorAll('.stat-item').forEach((item, i) =>
+          gsap.to(item, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.2, ease: 'power2.out' })
+        );
+        document.querySelectorAll('.stat-number').forEach(num => {
+          animateCounter(num, parseInt(num.dataset.target), num.dataset.suffix || '+');
+        });
+      }});
+
+      ScrollTrigger.create({ trigger: '.services', start: 'top 80%', once: true, onEnter: () => {
+        scrambleText(document.querySelector('.services .scramble-text'));
+        document.querySelectorAll('.service-card').forEach((card, i) =>
+          gsap.to(card, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.1, ease: 'power2.out' })
+        );
+      }});
+
+      ScrollTrigger.create({ trigger: '.portfolio', start: 'top 80%', once: true, onEnter: () => {
+        document.querySelectorAll('.project-card').forEach((card, i) =>
+          gsap.to(card, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.1, ease: 'power2.out' })
+        );
+      }});
+
+      ScrollTrigger.create({ trigger: '.process', start: 'top 80%', once: true, onEnter: () => {
+        scrambleText(document.querySelector('.process .scramble-text'));
+        gsap.to('.process-line-fill', { width: '100%', duration: 1.5, ease: 'power2.out' });
+        document.querySelectorAll('.process-step').forEach((step, i) => {
+          gsap.to(step, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.2 + 0.3, ease: 'power2.out' });
+          gsap.to(step.querySelector('.process-node'), { scale: 1, duration: 0.5, delay: i * 0.2 + 0.5, ease: 'back.out(1.7)' });
+        });
+      }});
+
+      ScrollTrigger.create({ trigger: '.tech-stack', start: 'top 80%', once: true, onEnter: () =>
+        scrambleText(document.querySelector('.tech-stack .scramble-text'))
+      });
+
+      ScrollTrigger.create({ trigger: '.team', start: 'top 80%', once: true, onEnter: () => {
+        scrambleText(document.querySelector('.team .scramble-text'));
+        document.querySelectorAll('.team-card').forEach((card, i) =>
+          gsap.to(card, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.15, ease: 'power2.out' })
+        );
+      }});
+
+      ScrollTrigger.create({ trigger: '.testimonials', start: 'top 80%', once: true, onEnter: () => {
+        scrambleText(document.querySelector('.testimonials .scramble-text'));
+        typeTestimonial(0);
+        startAutoPlay();
+      }});
+
+      ScrollTrigger.create({ trigger: '.contact', start: 'top 80%', once: true, onEnter: () => {
+        const flipText = document.querySelector('.flip-text');
+        flipText.innerHTML = flipText.textContent.split(' ').map(w =>
+          `<span style="display:inline-block;opacity:0;transform:rotateX(90deg)">${w}</span>`
+        ).join(' ');
+        flipText.querySelectorAll('span').forEach((span, i) =>
+          gsap.to(span, { opacity: 1, rotateX: 0, duration: 0.6, delay: i * 0.15, ease: 'power2.out' })
+        );
+      }});
+
+      ScrollTrigger.create({ trigger: '.footer', start: 'top 80%', once: true, onEnter: () =>
+        gsap.to('.footer-logo-text', { opacity: 1, filter: 'blur(0px)', duration: 1, ease: 'power2.out' })
+      });
+    }
+
+    /* ─────────────────────────────────────────
+       HELPERS
+    ───────────────────────────────────────── */
+    function animateCounter(el, target, suffix) {
+      const start = performance.now();
+      const dur   = 1500;
+      (function update(now) {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = Math.floor((1 - Math.pow(1 - p, 3)) * target) + suffix;
+        if (p < 1) requestAnimationFrame(update);
+      })(start);
+    }
+
+    function scrambleText(el) {
+      const orig  = el.textContent;
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      let iter = 0;
+      const iv = setInterval(() => {
+        el.textContent = orig.split('').map((c, i) =>
+          i < iter ? orig[i] : c === ' ' ? ' ' : chars[Math.floor(Math.random() * 26)]
+        ).join('');
+        iter += 0.5;
+        if (iter >= orig.length) clearInterval(iv);
+      }, 30);
+    }
+
+    function typeTestimonial(index) {
+      const el   = document.querySelectorAll('.testimonial-text')[index];
+      const text = testimonials[index];
+      let i = 0;
+      el.textContent = '';
+      document.querySelectorAll('.testimonial-item')[index]
+        .querySelectorAll('.testimonial-stars span')
+        .forEach((s, j) => gsap.to(s, { opacity: 1, duration: 0.3, delay: j * 0.1 }));
+      (function type() {
+        if (i < text.length) { el.textContent += text[i++]; setTimeout(type, 20); }
+      })();
+    }
+
+    /* ─────────────────────────────────────────
+       TESTIMONIAL SLIDER
+    ───────────────────────────────────────── */
+    let currentTestimonial = 0;
+    let testimonialInterval;
+    const testimonialItems = document.querySelectorAll('.testimonial-item');
+    const testimonialDots  = document.querySelectorAll('.testimonial-dot');
+
+    function showTestimonial(index) {
+      testimonialItems.forEach((item, i) => {
+        item.classList.remove('active');
+        testimonialDots[i].classList.remove('active');
+        item.querySelectorAll('.testimonial-stars span').forEach(s => s.style.opacity = '0');
+      });
+      testimonialItems[index].classList.add('active');
+      testimonialDots[index].classList.add('active');
+      typeTestimonial(index);
+      currentTestimonial = index;
+    }
+
+    document.querySelector('.testimonial-arrow.prev').addEventListener('click', () => {
+      showTestimonial(currentTestimonial === 0 ? testimonials.length - 1 : currentTestimonial - 1);
+      resetAutoPlay();
+    });
+
+    document.querySelector('.testimonial-arrow.next').addEventListener('click', () => {
+      showTestimonial((currentTestimonial + 1) % testimonials.length);
+      resetAutoPlay();
+    });
+
+    testimonialDots.forEach((dot, i) => dot.addEventListener('click', () => { showTestimonial(i); resetAutoPlay(); }));
+
+    function startAutoPlay() {
+      testimonialInterval = setInterval(() => showTestimonial((currentTestimonial + 1) % testimonials.length), 5000);
+    }
+
+    function resetAutoPlay() { clearInterval(testimonialInterval); startAutoPlay(); }
+
+    document.querySelector('.testimonial-slider').addEventListener('mouseenter', () => clearInterval(testimonialInterval));
+    document.querySelector('.testimonial-slider').addEventListener('mouseleave', startAutoPlay);
+
+    /* ─────────────────────────────────────────
+       SCROLL EFFECTS
+    ───────────────────────────────────────── */
+    const navbar         = document.querySelector('.navbar');
+    const scrollProgress = document.querySelector('.scroll-progress');
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      scrollProgress.style.height = scrolled + '%';
+      document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    /* ─────────────────────────────────────────
+       MOBILE MENU
+    ───────────────────────────────────────── */
+    const hamburger  = document.querySelector('.hamburger');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      if (mobileMenu.classList.contains('active')) {
+        mobileMenu.querySelectorAll('a').forEach((link, i) =>
+          gsap.to(link, { opacity: 1, y: 0, duration: 0.4, delay: i * 0.1, ease: 'power2.out' })
+        );
+      } else {
+        mobileMenu.querySelectorAll('a').forEach(link => { link.style.opacity = '0'; link.style.transform = 'translateY(20px)'; });
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    }));
+
+    /* ─────────────────────────────────────────
+       CONTACT FORM  — single clean handler
+    ───────────────────────────────────────── */
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn   = contactForm.querySelector('.form-submit');
+    const btnText     = submitBtn.querySelector('.btn-text');
+    const formMessage = document.getElementById('formMessage');
+
+    contactForm.addEventListener('submit', e => {
+      e.preventDefault();
+
+      submitBtn.classList.add('sending');
+      btnText.textContent = 'Sending…';
+      formMessage.className = 'form-message';
+
+      const data = {
+        name:         document.getElementById('name').value.trim(),
+        email:        document.getElementById('email').value.trim(),
+        budget:       document.getElementById('budget').value,
+        project_type: document.getElementById('project-type').value,
+        message:      document.getElementById('message').value.trim()
+      };
+
+      emailjs.send("service_9mp2f1y", "template_2dl5b5s", data)
+        .then(() => {
+          submitBtn.classList.remove('sending');
+          btnText.textContent = '✓ Sent!';
+          formMessage.textContent = "Your message was sent successfully. We'll be in touch soon!";
+          formMessage.className = 'form-message success';
+          contactForm.reset();
+          setTimeout(() => { btnText.textContent = 'Send Message'; }, 3000);
+        })
+        .catch(error => {
+          submitBtn.classList.remove('sending');
+          btnText.textContent = 'Try again';
+          formMessage.textContent = 'Something went wrong: ' + (error.text || error);
+          formMessage.className = 'form-message error';
+        });
+    });
+
+    /* ─────────────────────────────────────────
+       BACK TO TOP
+    ───────────────────────────────────────── */
+    document.getElementById('backToTop').addEventListener('click', () =>
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    );
+
+    /* ─────────────────────────────────────────
+       PARTICLE CANVAS
+    ───────────────────────────────────────── */
+    const canvas = document.getElementById('heroCanvas');
+    const ctx    = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null };
+
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x  = Math.random() * canvas.width;
+        this.y  = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.r  = Math.random() * 2 + 1;
+      }
+      update() {
+        if (mouse.x && mouse.y) {
+          const dx = this.x - mouse.x, dy = this.y - mouse.y;
+          const d  = Math.sqrt(dx * dx + dy * dy);
+          if (d < 150) { const f = (150 - d) / 150; this.vx += (dx / d) * f * 0.5; this.vy += (dy / d) * f * 0.5; }
+        }
+        this.vx *= 0.98; this.vy *= 0.98;
+        this.x  += this.vx; this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width)  this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+        this.x = Math.max(0, Math.min(canvas.width,  this.x));
+        this.y = Math.max(0, Math.min(canvas.height, this.y));
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(192,192,192,0.6)';
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+    function connectParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const d  = Math.sqrt(dx * dx + dy * dy);
+          if (d < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(192,192,192,${0.3 * (1 - d / 120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    (function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      connectParticles();
+      requestAnimationFrame(animateParticles);
+    })();
+
+    canvas.addEventListener('mousemove', e => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+    });
+    canvas.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+
+    /* ─────────────────────────────────────────
+       SMOOTH SCROLL
+    ───────────────────────────────────────── */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) gsap.globalTimeline.pause();
+  </script>
+</body>
+</html>
